@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Change the letters in <text> to your initials. -->
+  <rect width="64" height="64" rx="12" fill="#0f172a"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#5eead4">MS</text>
+</svg>
