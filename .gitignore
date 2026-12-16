@@ -1,0 +1,8 @@
+# Visual Studio's own settings and solution files: not part of the website
+.vs/
+*.sln
+*.suo
+*.user
+[Ww]eb.config
+bin/
+obj/
