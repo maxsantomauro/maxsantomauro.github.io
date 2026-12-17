@@ -83,3 +83,46 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 
+/* ---------- 5. "Show more" for older jobs (Step 22) ---------- */
+const extraJobs = document.querySelectorAll('#experience .is-extra');
+const showMoreButton = document.querySelector('.show-more');
+
+if (showMoreButton && extraJobs.length > 0) {
+    // Without JavaScript every job stays visible. With it, older jobs start hidden.
+    extraJobs.forEach((job) => { job.hidden = true; });
+    showMoreButton.hidden = false;
+
+    showMoreButton.addEventListener('click', () => {
+        const isOpen = showMoreButton.getAttribute('aria-expanded') === 'true';
+        extraJobs.forEach((job) => { job.hidden = isOpen; });
+        showMoreButton.setAttribute('aria-expanded', String(!isOpen));
+        showMoreButton.textContent = isOpen ? 'Show more' : 'Show less';
+    });
+}
+
+/* ---------- 6. Project filter buttons ---------- */
+const filterBar = document.querySelector('.filters');
+const projectItems = document.querySelectorAll('#projects .card-list > li');
+
+if (filterBar) {
+    filterBar.hidden = false;
+
+    // One listener on the bar handles every button inside it ("event delegation").
+    filterBar.addEventListener('click', (event) => {
+        const button = event.target.closest('.filter-btn');
+        if (!button) {
+            return;
+        }
+        const filter = button.dataset.filter;
+
+        filterBar.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn === button));
+        });
+
+        projectItems.forEach((item) => {
+            const tags = (item.dataset.tags || '').split(' ');
+            item.hidden = filter !== 'all' && !tags.includes(filter);
+        });
+    });
+}
+
