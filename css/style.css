@@ -302,3 +302,221 @@ button {
     color: var(--text-strong);
     border-color: var(--text);
 }
+
+/* ---------- 8. Sections and profile photo ---------- */
+.section {
+    margin-bottom: 6rem;
+    scroll-margin-top: 4rem;
+}
+
+/* Phones: each heading sticks to the top while you scroll its section. */
+.section-heading {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -1.5rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg);
+}
+
+    .section-heading h2 {
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+@media (min-width: 768px) {
+    .section-heading {
+        margin: 0 -3rem 1.5rem;
+        padding: 1.25rem 3rem;
+    }
+}
+
+/* My photo: centered on phones, top right on wide screens. */
+.profile-photo {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 1.5rem;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+    .profile-photo {
+        width: 200px;
+        height: 200px;
+        margin: 0 0 1.5rem auto;
+    }
+
+    .section {
+        margin-bottom: 9rem;
+        scroll-margin-top: 6rem;
+    }
+
+    .section-heading {
+        position: static;
+        margin: 0 0 1.5rem;
+        padding: 0;
+        background: none;
+    }
+}
+
+/* ---------- 9. Cards ---------- */
+.card-list > li {
+    margin-bottom: 3rem;
+}
+
+.card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 0.5rem;
+    transition: opacity var(--speed);
+}
+
+@media (min-width: 640px) {
+    .card {
+        grid-template-columns: 1fr 3fr;
+        gap: 2rem;
+    }
+}
+
+/* The card's hover background sits behind the text. */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -1rem -1.5rem;
+    z-index: -1;
+    border-radius: var(--radius);
+    transition: background-color var(--speed), box-shadow var(--speed);
+}
+
+@media (min-width: 1024px) {
+    .card:hover::before {
+        background: var(--bg-card);
+        box-shadow: inset 0 1px 0 0 var(--border);
+    }
+
+    /* Hovering one card dims the others in the same list. */
+    .card-list:hover .card {
+        opacity: 0.5;
+    }
+
+        .card-list:hover .card:hover {
+            opacity: 1;
+        }
+}
+
+/* ---------- 10. Card text and links ---------- */
+.card-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.card-title {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.card-sub {
+    margin-bottom: 0.5rem;
+}
+
+/* The link's ::after covers the whole card, so the whole card is clickable. */
+.card-link::after {
+    content: "";
+    position: absolute;
+    inset: -1rem -1.5rem;
+}
+
+.arrow {
+    display: inline-block;
+    margin-left: 0.25rem;
+    transition: transform var(--speed);
+}
+
+.card:hover .arrow,
+.card-link:focus-visible .arrow,
+.resume-link:hover .arrow {
+    transform: translate(2px, -2px);
+}
+
+.card:hover .card-link {
+    color: var(--accent);
+}
+
+/* "Click here" links under a project. */
+.card-links {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.25rem 0 0.75rem;
+}
+
+    .card-links a {
+        color: var(--accent);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .card-links a:hover,
+    .card-links a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+/* ---------- 11. Tags and buttons ---------- */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+.show-more,
+.filter-btn {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-strong);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: border-color var(--speed), color var(--speed), background-color var(--speed);
+}
+
+    .show-more:hover,
+    .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+.show-more {
+    display: block;
+    margin-bottom: 2rem;
+}
+
+.resume-link {
+    font-weight: 600;
+}
+
+.resume-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
