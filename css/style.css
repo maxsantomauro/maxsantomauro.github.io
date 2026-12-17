@@ -656,3 +656,13 @@ button {
         transition: none !important;
     }
 }
+
+/* ---------- 15. 404 page ---------- */
+.not-found {
+    display: grid;
+    place-content: center;
+    gap: 0.5rem;
+    min-height: 100vh;
+    padding: 1.5rem;
+    text-align: center;
+}
