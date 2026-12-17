@@ -124,3 +124,181 @@ button {
     left: 1rem;
     color: var(--bg);
 }
+
+/* ---------- 5. Page layout ---------- */
+.page {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.sidebar {
+    margin-bottom: 3rem;
+}
+
+.spotlight {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .page {
+        padding: 5rem 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        display: flex;
+        justify-content: space-between;
+        gap: 4rem;
+        padding: 0 6rem;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 45%;
+        height: 100vh;
+        overflow-y: auto;
+        margin-bottom: 0;
+        padding: 6rem 0;
+    }
+
+    main {
+        width: 55%;
+        padding: 6rem 0;
+    }
+
+    .spotlight {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(600px at var(--x, 50%) var(--y, 30%), var(--spot), transparent 80%);
+    }
+}
+
+/* ---------- 6. Name and phone menu ---------- */
+.name {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.title {
+    margin: 0.75rem 0 0;
+    color: var(--text-strong);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.tagline {
+    max-width: 20rem;
+    margin-top: 1rem;
+}
+
+/* Phones and tablets: the nav is a row of links you can swipe. */
+.nav ul {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.5rem 0 1rem;
+}
+
+.nav-indicator {
+    display: none;
+}
+
+.nav-text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    color: var(--text);
+}
+
+.nav-link.active,
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--text-strong);
+}
+
+/* ---------- 7. Desktop menu, social links and theme button ---------- */
+/* Desktop: the nav becomes a list with a line that grows on the active section. */
+@media (min-width: 1024px) {
+    .nav ul {
+        display: block;
+        margin-top: 4rem;
+        padding: 0;
+    }
+
+    .nav-link {
+        padding: 0.75rem 0;
+    }
+
+    .nav-indicator {
+        display: block;
+        width: 2rem;
+        height: 1px;
+        margin-right: 1rem;
+        background: var(--text);
+        transition: width var(--speed), background-color var(--speed);
+    }
+
+    .nav-link.active .nav-indicator,
+    .nav-link:hover .nav-indicator,
+    .nav-link:focus-visible .nav-indicator {
+        width: 4rem;
+        background: var(--text-strong);
+    }
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.socials {
+    display: flex;
+    gap: 1.25rem;
+}
+
+    .socials a {
+        display: block;
+        color: var(--text);
+    }
+
+        .socials a:hover,
+        .socials a:focus-visible {
+            color: var(--text-strong);
+        }
+
+.theme-toggle {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.theme-toggle:hover {
+    color: var(--text-strong);
+    border-color: var(--text);
+}
