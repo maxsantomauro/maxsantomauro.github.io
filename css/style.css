@@ -520,3 +520,139 @@ button {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
+
+/* ---------- 12. Skills and filters ---------- */
+.skill-groups {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 640px) {
+    .skill-groups {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.skill-group h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+/* ---------- 13. Video boxes (Step 19) ---------- */
+.video-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .video-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.video-card h3 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.video {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+}
+
+.video-empty {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.video-play,
+.video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-play {
+    padding: 0;
+    background: #000;
+}
+
+    .video-play img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+        transition: opacity var(--speed);
+    }
+
+    .video-play:hover img {
+        opacity: 1;
+    }
+
+/* ---------- 14. Play button, footer and motion ---------- */
+/* A play button drawn with CSS: a dark circle with a triangle made from borders. */
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.8);
+    transform: translate(-50%, -50%);
+}
+
+    .play-icon::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 54%;
+        border-style: solid;
+        border-width: 0.7rem 0 0.7rem 1.2rem;
+        border-color: transparent transparent transparent #fff;
+        transform: translate(-50%, -50%);
+    }
+
+.site-footer {
+    max-width: 28rem;
+    padding-bottom: 4rem;
+    font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
