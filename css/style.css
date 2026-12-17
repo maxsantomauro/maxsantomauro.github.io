@@ -1,1 +1,126 @@
-/* style.css: all the styling for the site */
+/* ==========================================================
+   style.css: all the styling for the site
+   Each numbered section is one code box in the build guide.
+   ========================================================== */
+
+/* ---------- 1. Colors and fonts ---------- */
+:root {
+    --bg: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.5);
+    --text: #94a3b8;
+    --text-strong: #e2e8f0;
+    --accent: #5eead4;
+    --accent-bg: rgba(45, 212, 191, 0.1);
+    --border: rgba(148, 163, 184, 0.15);
+    --spot: rgba(29, 78, 216, 0.15);
+    --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 6px;
+    --speed: 150ms;
+}
+
+[data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-card: rgba(226, 232, 240, 0.7);
+    --text: #475569;
+    --text-strong: #0f172a;
+    --accent: #0f766e;
+    --accent-bg: rgba(15, 118, 110, 0.1);
+    --border: rgba(15, 23, 42, 0.12);
+    --spot: rgba(59, 130, 246, 0.07);
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--speed), color var(--speed);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--text-strong);
+    line-height: 1.25;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- 3. Links, buttons and helpers ---------- */
+a {
+    color: var(--text-strong);
+    text-decoration: none;
+    transition: color var(--speed);
+}
+
+    a:hover,
+    a:focus-visible {
+        color: var(--accent);
+    }
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+/* ---------- 4. Accessibility ---------- */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: -9999px;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    color: var(--bg);
+}
