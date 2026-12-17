@@ -44,3 +44,42 @@ if (themeButton) {
         showThemeLabel();
     });
 }
+
+/* ---------- 3. Mouse spotlight ---------- */
+const spotlight = document.querySelector('.spotlight');
+const hasMouse = window.matchMedia('(pointer: fine)').matches;
+
+if (spotlight && hasMouse) {
+    window.addEventListener('pointermove', (event) => {
+        spotlight.style.setProperty('--x', `${event.clientX}px`);
+        spotlight.style.setProperty('--y', `${event.clientY}px`);
+    }, { passive: true });
+}
+
+/* ---------- 4. Highlight the nav link of the section on screen ---------- */
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('main section[id]');
+
+function setActiveLink(id) {
+    navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+            link.setAttribute('aria-current', 'true');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+// Watch a thin band across the middle of the screen. Whichever section crosses it is "active".
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+        }
+    });
+}, { rootMargin: '-45% 0px -50% 0px' });
+
+sections.forEach((section) => sectionObserver.observe(section));
+
