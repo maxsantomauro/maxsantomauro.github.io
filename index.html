@@ -199,6 +199,24 @@
                 </div>
             </section>
             <!-- ===== PROJECTS ===== -->
+            <section id="projects" class="section" aria-labelledby="projects-heading">
+                <div class="section-heading"><h2 id="projects-heading">Projects</h2></div>
+
+                <!-- Filter buttons stay hidden until JavaScript turns them on (Step 22). -->
+                <div class="filters" role="group" aria-label="Filter projects" hidden>
+                    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
+                    <button class="filter-btn" type="button" data-filter="privacy" aria-pressed="false">Privacy</button>
+                    <button class="filter-btn" type="button" data-filter="networking" aria-pressed="false">Networking</button>
+                    <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+                    <button class="filter-btn" type="button" data-filter="apps" aria-pressed="false">Apps</button>
+                </div>
+
+                <!-- One <li> per project. data-tags = the filter words that fit it, separated by spaces.
+             Every link opens in a new tab and starts with "Click here". -->
+                <ol class="card-list">
+                </ol>
+            </section>
             <!-- ===== VIDEOS ===== -->
             <!-- ===== EXPERIENCE ===== -->
             <!-- ===== FOOTER ===== -->
