@@ -126,3 +126,47 @@ if (filterBar) {
     });
 }
 
+/* ---------- 7. YouTube videos that load only when clicked ---------- */
+// A YouTube video ID is exactly 11 letters, numbers, dashes or underscores.
+const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+
+function playVideo(box, videoId, title) {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    box.replaceChildren(iframe);
+}
+
+document.querySelectorAll('.video').forEach((box) => {
+    const videoId = (box.dataset.videoId || '').trim();
+    const title = box.dataset.title || 'Project video';
+
+    if (!VIDEO_ID_PATTERN.test(videoId)) {
+        const message = document.createElement('p');
+        message.className = 'video-empty';
+        message.textContent = 'Video coming soon';
+        box.replaceChildren(message);
+        return;
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-play';
+    button.setAttribute('aria-label', `Play video: ${title}`);
+
+    const thumbnail = document.createElement('img');
+    thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+
+    const icon = document.createElement('span');
+    icon.className = 'play-icon';
+    icon.setAttribute('aria-hidden', 'true');
+
+    button.append(thumbnail, icon);
+    button.addEventListener('click', () => playVideo(box, videoId, title), { once: true });
+    box.replaceChildren(button);
+});
