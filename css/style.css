@@ -666,3 +666,49 @@ button {
     padding: 1.5rem;
     text-align: center;
 }
+
+/* ---------- Menu pinned to the top on phones and tablets ---------- */
+/* Below 1024px the section menu stays at the top of the screen while you scroll.
+   "display: contents" on the sidebar and its first div lets the menu stick to the whole page, not just the sidebar. */
+@media (max-width: 1023px) {
+    .sidebar,
+    .sidebar > div:first-child {
+        display: contents;
+    }
+
+    .nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        margin: 0 -1.5rem;
+        padding: 0 1.5rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+    }
+
+        .nav ul {
+            align-items: center;
+            height: 3rem;
+            padding: 0;
+        }
+
+    .sidebar-footer {
+        margin-bottom: 3rem;
+    }
+
+    /* Each section title now sticks just below the menu instead of behind it. */
+    .section-heading {
+        top: calc(3rem + 1px);
+    }
+
+    .section {
+        scroll-margin-top: calc(3rem + 1px);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .nav {
+        margin: 0 -3rem;
+        padding: 0 3rem;
+    }
+}
