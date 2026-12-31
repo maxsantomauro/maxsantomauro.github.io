@@ -33,7 +33,3 @@ A personal portfolio site built from scratch with **HTML, CSS and JavaScript**: 
 
 1. Clone https://github.com/maxsantomauro/maxsantomauro.github.io
 2. In Visual Studio 2022: **File → Open → Web Site…** → pick the folder → right-click `index.html` → **View in Browser**.
-
-## Course
-
-Built as the project for CS 2910 (Secure Mobile Cloud Computing), UCCS, Fall 2026.
